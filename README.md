@@ -12,6 +12,7 @@ A private, browser-based tool that turns messy relationship details into a struc
 
 ## Design choices
 
+- **The answer comes last:** seven short panels build from facts to feelings to the final prediction, so a score does not color the answers.
 - **Explainable:** the scoring is plain arithmetic, and the reasons are shown beside the result.
 - **Honest about uncertainty:** every fit score says how many answers it is based on.
 - **Safety first:** pressure, monitoring or fear overrides the scores instead of being averaged away.

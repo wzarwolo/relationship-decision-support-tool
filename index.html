@@ -10,7 +10,7 @@
 --line:light-dark(#dfcdb5,#4b372b);--denim:light-dark(#294b7a,#1c3356);--gold:#f4b942;--pumpkin:light-dark(#b84a14,#f08a4b);
 --green:light-dark(#1d7a68,#4fc0a8);--red:light-dark(#b3203a,#f0788a);--on:light-dark(#fff,#1b110c)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-padding-top:64px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.say,.big{font-family:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:18px;margin:0 0 8px}
@@ -56,6 +56,17 @@ button.go{background:var(--pumpkin);color:var(--on);border-color:transparent}
 .pair i{display:block;height:26px;background:var(--gold)}.pair div{background:#ffffff26;height:26px}.pair .a{border-radius:13px 0 0 13px;overflow:hidden}.pair .a i{margin-left:auto}.pair .b{border-radius:0 13px 13px 0;overflow:hidden}.pair .b i{background:#f7b7a8}
 .pair span{font-size:15px}.pair span:nth-of-type(1){text-align:right;padding-right:8px}.pair span:nth-of-type(2){padding-left:8px}
 .us .say{font-size:clamp(30px,4.4vw,52px)}.us .row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}.us ul.q li{padding:7px 0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{flex:1;display:flex;flex-direction:column}main>section:last-of-type,main>section{flex:1 0 auto}[hidden]{display:none!important}
+#tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}#tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:inherit;font-weight:400;padding:12px 9px;white-space:nowrap}#tabs .on{border-color:var(--gold);font-weight:600}#tabs button:disabled{opacity:.5;cursor:default}
+footer{position:sticky;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:10px max(5vw,16px) max(10px,env(safe-area-inset-bottom))}
+footer .in{display:flex;gap:16px;align-items:center;justify-content:space-between}footer button{flex:none;padding-inline:22px}
+#tease{flex:1;text-align:center;line-height:1.3}
+.final{max-width:760px}.final>h2{margin-bottom:28px}
+.dots{display:inline-flex;gap:14px;padding:34px 40px}.dots i{width:18px;height:18px;border-radius:50%;background:#2e1c13;animation:dot 1.1s infinite}.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-9px);opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.rise .bubble{animation:up .45s both}.rise #sayp{animation:up .45s .7s both}.rise #feelp{animation:up .45s 1.1s both}.rise #carry{animation:up .45s 1.3s both}.rise .why{animation:up .45s 1.6s both}.rise .start{animation:up .45s 2.2s both}
+#stop .stop{border-radius:0;margin:0;padding:16px max(5vw,16px)}
 .alt{background:light-dark(#f7e2c0,#241710)}
 .stop{background:var(--red);color:var(--on);padding:18px 22px;border-radius:14px;margin-top:20px}.stop a{color:inherit}
 ul.q{padding-left:20px;margin:0}ul.q li{padding:5px 0}
@@ -63,41 +74,20 @@ ul.q{padding-left:20px;margin:0}ul.q li{padding:5px 0}
 .toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:22px;opacity:0;pointer-events:none}.toast.on{opacity:1}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.two>:last-child{order:-1}}
 @media(max-width:600px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row strong{grid-column:1/-1}.row label:last-child{grid-column:1/-1}.us .row{grid-template-columns:repeat(2,minmax(0,1fr))}.us .row label:last-child:not(.span){grid-column:auto}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){footer .in{gap:10px}footer button{padding-inline:14px}#tease{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav><div class="in"><a href="#now">Text him?</a><a href="#read">The read</a><a href="#us">Between us</a><a href="#receipts">Receipts</a><a href="#basics">Basics</a><a href="#values">What you need</a>
-<select id="who" aria-label="Who this is about"></select></div></nav>
+<nav><div class="in"><div id="tabs"></div><select id="who" aria-label="Who this is about"></select></div></nav>
+<div id="stop"></div>
+<main>
+<section class="band" id="basics" data-step="0"><div class="in"><h1>Should I text him?</h1><p style="margin:12px 0 32px;font-size:19px">Let's work up to that. First, the two of you. Leave anything you don't know blank.</p><div id="bf"></div>
+<div class="acts"><button id="new">Add someone new</button><button id="ren">Rename</button><button id="exp">Save a backup</button><button id="imp">Open a backup</button><button id="del">Delete this person</button><input type="file" id="file" accept=".json" hidden></div></div></section>
 
-<section class="band hero" id="now"><div class="in">
-<h1>Should I text him?</h1>
-<p class="soft" style="margin-top:8px">Set these to how things are right now. The answer updates as you go.</p>
-<div class="two"><div><div class="fields" id="nowf"></div></div>
-<div><div class="bubble" aria-live="polite"><div class="say" id="say"></div><p id="sayp"></p><p id="feelp"></p><ul class="why" id="why"></ul></div>
-<div class="start"><strong>If you do, start here</strong><div id="starters"></div></div></div></div>
-</div></section>
+<section class="band alt" id="values" data-step="1"><div class="in"><h2>What do you need?</h2><p style="margin:10px 0 20px">Rate what he's shown you, not what you think he could be.</p><div id="vf"></div></div></section>
 
-<section class="band" id="read"><div class="in">
-<h2 id="head"></h2><p id="headp" style="margin-top:12px"></p><div id="stop"></div>
-<div class="nums"><div><h3>Flags</h3><div class="big" id="flag"></div><div class="split" id="split"></div><p class="soft" id="flagp"></p></div>
-<div><h3>Match with your life and goals</h3><div class="big" id="fit"></div><div class="split" id="fitbar" style="background:var(--line)"></div><p class="soft" id="fitp"></p></div></div>
-<div class="cols"><div><h3>Where the gaps are</h3><div id="gaps"></div></div>
-<div><h3>What's working</h3><div id="good"></div><h3 style="margin-top:28px">What you don't know yet</h3><ul class="q" id="qs"></ul></div></div>
-</div></section>
-
-<section class="band us" id="us"><div class="in">
-<h2>Between us</h2><p class="soft" style="margin-top:10px">Feelings live here and never change the scores. You know yours. His side is only what he's told you or shown you.</p>
-<div class="cols"><div><div class="pair" style="padding-bottom:0"><span>You</span><span>Him</span></div><div id="pairs"></div></div>
-<div><div class="say" id="ush"></div><ul class="q" id="usq" style="margin-top:16px"></ul></div></div>
-<h3 style="margin-top:32px">How it feels</h3><div id="ff"></div>
-<label style="margin-top:20px">What I haven't told him yet<textarea id="n-unsaid" data-s="now" data-k="unsaid" placeholder="Just for you. It stays in this browser."></textarea></label>
-<h3 style="margin-top:32px">Moments I felt something</h3>
-<div class="fields"><label>The moment<input id="mt" placeholder="He held my hand the whole drive"></label><label>What I felt<input id="mf" placeholder="Safe, and a little scared of how safe"></label></div>
-<div class="acts"><button id="madd">Save the moment</button></div><div id="ml" style="margin-top:16px"></div>
-</div></section>
-
-<section class="band alt" id="receipts"><div class="in">
+<section class="band alt" id="receipts" data-step="2"><div class="in">
 <h2>Receipts</h2><p style="margin-top:10px">Get oddly specific. Things he did count in full, things he said count a little over half, and your theories are kept but never scored.</p>
 <div class="fields" style="margin-top:20px">
 <label class="wide">What happened<input id="rt" placeholder="He remembered my interview time without me reminding him"></label>
@@ -111,11 +101,36 @@ ul.q{padding-left:20px;margin:0}ul.q li{padding:5px 0}
 <h3 style="margin-top:28px">Theories, not scored</h3><div id="lt"></div>
 </div></section>
 
-<section class="band" id="basics"><div class="in"><h2>Basics</h2><p style="margin:10px 0 20px">Leave anything you don't know blank. Blanks become questions instead of guesses.</p><div id="bf"></div></div></section>
-<section class="band alt" id="values"><div class="in"><h2>What you need</h2><p style="margin:10px 0 20px">Rate what he's shown you, not what you think he could be.</p><div id="vf"></div>
-<div class="acts"><button id="new">Add someone new</button><button id="ren">Rename</button><button id="exp">Save a backup</button><button id="imp">Open a backup</button><button id="del">Delete this person</button><input type="file" id="file" accept=".json" hidden></div>
-<p class="soft" style="margin-top:20px;font-size:15px">Everything stays in this browser. The scores are simple arithmetic on your own answers, not science. They can organize what you know, but they can't tell you what he feels.</p>
+<section class="band us" id="us" data-step="3"><div class="in">
+<h2>Between us</h2><p class="soft" style="margin-top:10px">Feelings live here and never change the scores. You know yours. His side is only what he's told you or shown you.</p>
+<div id="ff" style="margin-top:20px"></div>
+<label style="margin-top:20px">What I haven't told him yet<textarea id="n-unsaid" data-s="now" data-k="unsaid" placeholder="Just for you. It stays in this browser."></textarea></label>
+<h3 style="margin-top:32px">Moments I felt something</h3>
+<div class="fields"><label>The moment<input id="mt" placeholder="He held my hand the whole drive"></label><label>What I felt<input id="mf" placeholder="Safe, and a little scared of how safe"></label></div>
+<div class="acts"><button id="madd">Save the moment</button></div><div id="ml" style="margin-top:16px"></div>
 </div></section>
+
+<section class="band hero" id="now" data-step="4"><div class="in"><h2>Right now</h2><p class="soft" style="margin:10px 0 24px">Last questions. Answer for this exact moment, not for how you wish you felt.</p><div class="fields" id="nowf"></div></div></section>
+
+<section class="band" id="read" data-step="5"><div class="in">
+<h2 id="head"></h2><p id="headp" style="margin-top:12px"></p>
+<div class="nums"><div><h3>Flags</h3><div class="big" id="flag"></div><div class="split" id="split"></div><p class="soft" id="flagp"></p></div>
+<div><h3>Match with your life and goals</h3><div class="big" id="fit"></div><div class="split" id="fitbar" style="background:var(--line)"></div><p class="soft" id="fitp"></p></div></div>
+<div class="cols"><div><h3>Where the gaps are</h3><div id="gaps"></div></div>
+<div><h3>What's working</h3><div id="good"></div><h3 style="margin-top:28px">What you don't know yet</h3><ul class="q" id="qs"></ul></div></div>
+</div></section>
+
+<section class="band us" id="usread" data-step="5"><div class="in"><h2>And how it feels</h2><div class="cols"><div><div class="pair" style="padding-bottom:0"><span>You</span><span>Him</span></div><div id="pairs"></div></div>
+<div><div class="say" id="ush"></div><ul class="q" id="usq" style="margin-top:16px"></ul></div></div>
+
+<p class="soft" style="margin-top:32px;font-size:15px">Everything stays in this browser. The scores are simple arithmetic on your own answers, not science. They can organize what you know, but they can't tell you what he feels.</p></div></section>
+
+<section class="band hero" id="answer" data-step="6"><div class="in final"><h2>So, should you text him?</h2>
+<div id="typing" class="bubble dots" role="status" aria-label="Working out the answer"><i></i><i></i><i></i></div>
+<div id="ans" hidden><div class="bubble" aria-live="polite"><div class="say" id="say"></div><p id="sayp"></p><p id="feelp"></p><p id="carry"></p><ul class="why" id="why"></ul></div>
+<div class="start"><strong>If you do, start here</strong><div id="starters"></div></div></div></div></section>
+</main>
+<footer><div class="in"><button id="back">Back</button><div id="tease" aria-live="polite"></div><button class="go" id="next">Next</button></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script src="private/preload.js"></script>
 <script>
@@ -168,7 +183,7 @@ db=db||{people:[],cur:null,seeded:[]};
 for(const p of window.PRELOAD||[])if(!db.seeded.includes(p.id)){db.people.push({...blank(p.name),...p});db.seeded.push(p.id);db.cur=p.id}
 if(!db.people.length)db.people.push(blank('Him'));
 for(const p of db.people){const s=(window.PRELOAD||[]).find(x=>x.id===p.id)||{};p.feel??=s.feel||{};p.moments??=s.moments||[];p.starters??=s.starters}
-let P;const pick=()=>{P=db.people.find(p=>p.id===db.cur)||db.people[0];db.cur=P.id};pick();
+let step=0,timer,P;const pick=()=>{P=db.people.find(p=>p.id===db.cur)||db.people[0];db.cur=P.id};pick();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{toast("Couldn't save in this browser")}};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1800)};
 // ---------- scoring ----------
@@ -197,6 +212,7 @@ function decide(F,T){const n=P.now,why=[];let s=45;
  if((d.match(/\?/g)||[]).length>2)add(-6,'Too many questions. Pick one');
  if((d.match(/\bsorry\b/gi)||[]).length>1)add(-6,"You're over-apologizing");
  if(/\b(never ?mind|it'?s fine|i'?m fine|whatever|forget it)\b/i.test(d))add(-8,'The draft says "fine" and may not mean it');
+ if(['flirt','funny','plan','reply'].includes(n.reason)&&/\b(limbo|need (some )?(time|space)|time to think|what are we|where (we|i) stand|confused|hurt)\b/i.test(d))add(-15,'This draft is a real conversation, not a light text');
  if(/\b(ex|ex-wife|ex-girlfriend|your wife)\b/i.test(d)&&n.reason!=='talk')add(-8,'The ex is in this draft');
  return{s:clamp(s,0,100),why:why.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))}}
 // ---------- render ----------
@@ -235,7 +251,7 @@ function draw(){
  const gaps=T.known.filter(x=>x.s<70).sort((a,b)=>b.w*(100-b.s)-a.w*(100-a.s)),good=T.known.filter(x=>x.s>=80).sort((a,b)=>b.s*b.w-a.s*a.w);
  const st=T.all.find(x=>x.k==='status'),thin=F.n<3||T.known.length<6;
  let h,hp;const nm=esc(P.name)==='Him'?'him':P.name;
- if(F.hard){h='This one is about safety.';hp='The scores below are not the point right now.'}
+ if(F.hard){h='This one is about safety.';hp='The scores are not the point right now.'}
  else if(thin){h='Not enough to go on yet.';hp='Add a few receipts and fill in the basics. Early scores swing a lot.'}
  else if(F.share>=55&&st.s!==null&&st.s<50){h='More green than red. Timing is the hard part.';hp=`The evidence says ${nm} shows up for you. It doesn't say yet whether he's ready to build something. Those are two separate questions.`}
  else if(F.share>=60&&T.score>=70){h='Good signs, and a good fit.';hp='Keep going, and keep noticing whether it stays this way.'}
@@ -252,6 +268,7 @@ function draw(){
  $('fitp').textContent=`Based on ${T.known.length} of ${T.all.length} answers. The blanks could move this either way.`;
  $('gaps').innerHTML=gaps.slice(0,6).map(x=>bar(x,1)).join('')||none('No gaps in what you\'ve answered so far.');
  $('good').innerHTML=good.slice(0,4).map(x=>bar(x)).join('')||none('Nothing scored high yet.');
+ $('carry').textContent=F.hard||thin||!gaps.length?'':`Keep in mind from the read, on ${gaps[0].l.toLowerCase()}: ${gaps[0].gap}`;
  $('qs').innerHTML=[...P.qs,...T.all.filter(x=>x.s===null).map(x=>x.ask)].slice(0,12).map(q=>`<li>${esc(q)}</li>`).join('')||'<li>You\'ve answered everything here.</li>';
  // between us
  const E=P.feel,f=k=>has(E[k])?+E[k]:null,pc=v=>v===null?0:Math.round((v+1)*25),ins=[];
@@ -273,12 +290,32 @@ function draw(){
  // receipts
  const L=(f,e)=>P.receipts.map((x,i)=>[x,i]).filter(([x])=>f(x)).sort((a,b)=>pts(b[0])-pts(a[0])).map(([x,i])=>`<div class="rec"><span>${esc(x.t)}</span><small>${x.ev==='guess'?'Your theory':(x.ev==='said'?'He said it':'He did it')+', '+pts(x).toFixed(1)+' points'+({keeps:', keeps happening',better:', better since'}[x.pat]||'')}</small><button data-rm="${i}" aria-label="Remove: ${esc(x.t)}">Remove</button></div>`).join('')||none(e);
  $('lg').innerHTML=L(x=>x.tone==='g'&&x.ev!=='guess','None yet.');$('lr').innerHTML=L(x=>x.tone==='r'&&x.ev!=='guess','None yet.');$('lt').innerHTML=L(x=>x.ev==='guess','None yet.');
+ $('tease').textContent=TEASE[step]();
  save();
 }
-const all=()=>{forms();draw()};
+// ---------- steps ----------
+const STEPS=['The two of you','What you need','Receipts','Between us','Right now','The read','The answer'];
+const TEASE=[()=>'The answer comes last. No peeking.',()=>'Now I know who he is. Next, what he\'s like to you.',
+()=>{const n=P.receipts.length;return n<3?'Tell me more. I need at least three.':`${n} receipts. A pattern is forming.`},
+()=>'That was the evidence. This is the part it can\'t explain.',()=>'One more panel, then I\'ll tell you what I see.',()=>'You\'ve seen the read. Ready for the answer?',()=>''];
+function show(){
+ clearTimeout(timer);
+ document.querySelectorAll('[data-step]').forEach(x=>x.hidden=+x.dataset.step!==step);
+ $('tabs').innerHTML=STEPS.map((t,i)=>`<button data-go="${i}"${i===step?' class="on" aria-current="step"':''}${i>4&&!P.done?' disabled':''}>${t}</button>`).join('');
+ document.querySelector('#tabs .on').scrollIntoView({block:'nearest',inline:'center'});
+ $('back').style.visibility=step?'visible':'hidden';
+ $('next').textContent=['Next','Next','Next','Next','Show me the read','Should I text him?','Check again'][step];
+ $('tease').textContent=TEASE[step]();
+ if(step===6){const quick=flags().hard||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  $('typing').hidden=quick;$('ans').hidden=!quick;$('ans').className='';
+  if(!quick)timer=setTimeout(()=>{$('typing').hidden=true;$('ans').hidden=false;$('ans').className='rise'},2600)}
+ scrollTo(0,0)}
+const go=n=>{if(n>4&&!P.done){P.done=true;save()}step=n;show()};
+const all=()=>{forms();draw();step=P.done?4:0;show()};
 // ---------- events ----------
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.s){P[d.s][d.k]=d.s==='now'?e.target.value:e.target.value===''?'':+e.target.value;draw()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go)go(+d.go);
  if(d.copy)(navigator.clipboard?.writeText(d.copy)||Promise.reject()).then(()=>toast('Copied'),()=>toast("Couldn't copy. Select it by hand"));
  if(d.rm){P.receipts.splice(+d.rm,1);draw();toast('Removed')}
  if(d.mm){P.moments.splice(+d.mm,1);draw();toast('Removed')}
@@ -288,6 +325,7 @@ $('radd').onclick=()=>{const t=$('rt').value.trim();if(!t){$('rt').focus();retur
 $('rt').onkeydown=e=>{if(e.key==='Enter')$('radd').click()};
 $('madd').onclick=()=>{const t=$('mt').value.trim(),f=$('mf').value.trim();if(!t||!f){$(t?'mf':'mt').focus();return toast('Add the moment and the feeling')}
  P.moments.unshift({t,f,d:new Date().toLocaleDateString()});$('mt').value=$('mf').value='';draw();toast('Saved')};
+$('next').onclick=()=>go(step===6?4:step+1);$('back').onclick=()=>go(step-1);
 $('who').onchange=e=>{db.cur=e.target.value;pick();all()};
 $('new').onclick=()=>{const n=prompt("What's his name?");if(n?.trim()){const p=blank(n.trim());db.people.push(p);db.cur=p.id;pick();all();scrollTo(0,0)}};
 $('ren').onclick=()=>{const n=prompt('New name',P.name);if(n?.trim()){P.name=n.trim();all()}};
