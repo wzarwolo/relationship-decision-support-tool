@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Should I text him</title>
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#fdf6e9,#1b110c);--card:light-dark(#fffdf8,#2a1c15);--ink:light-dark(#2e1c13,#f8ead6);--soft:light-dark(#6d5546,#cbb5a0);
+--line:light-dark(#dfcdb5,#4b372b);--denim:light-dark(#294b7a,#1c3356);--gold:#f4b942;--pumpkin:light-dark(#b84a14,#f08a4b);
+--green:light-dark(#1d7a68,#4fc0a8);--red:light-dark(#b3203a,#f0788a);--on:light-dark(#fff,#1b110c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.say,.big{font-family:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:18px;margin:0 0 8px}
+p{margin:0;max-width:68ch}.soft{color:var(--soft)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);padding:0 max(5vw,16px)}
+nav .in{display:flex;gap:4px 20px;align-items:center;overflow-x:auto}
+nav a{color:inherit;text-decoration:none;padding:12px 0;flex:none}nav a:hover{text-decoration:underline}
+nav select{margin-left:auto;flex:none;width:auto;max-width:170px}
+.hero{background:var(--denim);color:#fff}.hero .soft{color:#d8e2f1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:24px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+label{display:block;font-size:15px;font-weight:600}
+select,input,textarea,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;width:100%}
+label select,label input,label textarea{margin-top:4px;font-weight:400}
+textarea{min-height:84px;resize:vertical}
+button{width:auto;cursor:pointer;font-weight:600}button:hover{border-color:var(--pumpkin)}
+button.go{background:var(--pumpkin);color:var(--on);border-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wide{grid-column:1/-1}
+.bubble{position:relative;background:var(--gold);color:#2e1c13;border-radius:44px 44px 8px 44px;padding:clamp(24px,4vw,48px)}
+.bubble:after{content:"";position:absolute;right:0;bottom:-26px;border:14px solid;border-color:var(--gold) var(--gold) transparent transparent}
+.say{font-size:clamp(44px,7.4vw,88px)}.bubble p{margin-top:14px;font-size:17px}
+.why{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid #2e1c1344;font-size:15px}
+.why li{display:flex;gap:12px;padding:3px 0}.why b{flex:none;width:36px;text-align:right;font-variant-numeric:tabular-nums}
+.start{margin-top:44px}.start button{display:block;width:100%;text-align:left;font-weight:400;border-radius:22px 22px 6px 22px;margin-top:8px;padding:12px 18px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px;margin-top:28px}
+.big{font-size:clamp(54px,8vw,92px)}
+.split{display:flex;height:26px;border-radius:13px;overflow:hidden;gap:3px;margin:10px 0 6px}.split i{display:block}
+.g{background:var(--green)}.r{background:var(--red)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.bar u{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:block}.bar u i{display:block;height:100%;border-radius:5px;background:var(--denim)}
+@media(prefers-color-scheme:dark){.bar u i{background:var(--gold)}}
+.bar span:last-of-type{text-align:right;font-weight:600}.bar small{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px;margin-top:24px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:10px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+.row strong{align-self:center}.row label{font-size:14px;color:var(--soft)}.row .span{grid-column:span 2}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.rec small{font-size:14px;color:var(--soft)}.rec button{min-height:44px;padding:4px 12px;font-weight:400;grid-row:1/3;grid-column:2;align-self:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{font-weight:400;font-size:15px;text-align:left}
+.alt{background:light-dark(#f7e2c0,#241710)}
+.stop{background:var(--red);color:var(--on);padding:18px 22px;border-radius:14px;margin-top:20px}.stop a{color:inherit}
+ul.q{padding-left:20px;margin:0}ul.q li{padding:5px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:22px;opacity:0;pointer-events:none}.toast.on{opacity:1}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.two>:last-child{order:-1}}
+@media(max-width:600px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row strong{grid-column:1/-1}.row label:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="in"><a href="#now">Text him?</a><a href="#read">The read</a><a href="#receipts">Receipts</a><a href="#basics">Basics</a><a href="#values">What you need</a>
+<select id="who" aria-label="Who this is about"></select></div></nav>
+
+<section class="band hero" id="now"><div class="in">
+<h1>Should I text him?</h1>
+<p class="soft" style="margin-top:8px">Set these to how things are right now. The answer updates as you go.</p>
+<div class="two"><div><div class="fields" id="nowf"></div></div>
+<div><div class="bubble" aria-live="polite"><div class="say" id="say"></div><p id="sayp"></p><ul class="why" id="why"></ul></div>
+<div class="start"><strong>If you do, start here</strong><div id="starters"></div></div></div></div>
+</div></section>
+
+<section class="band" id="read"><div class="in">
+<h2 id="head"></h2><p id="headp" style="margin-top:12px"></p><div id="stop"></div>
+<div class="nums"><div><h3>Flags</h3><div class="big" id="flag"></div><div class="split" id="split"></div><p class="soft" id="flagp"></p></div>
+<div><h3>Match with your life and goals</h3><div class="big" id="fit"></div><div class="split" id="fitbar" style="background:var(--line)"></div><p class="soft" id="fitp"></p></div></div>
+<div class="cols"><div><h3>Where the gaps are</h3><div id="gaps"></div></div>
+<div><h3>What's working</h3><div id="good"></div><h3 style="margin-top:28px">What you don't know yet</h3><ul class="q" id="qs"></ul></div></div>
+</div></section>
+
+<section class="band alt" id="receipts"><div class="in">
+<h2>Receipts</h2><p style="margin-top:10px">Get oddly specific. Things he did count in full, things he said count a little over half, and your theories are kept but never scored.</p>
+<div class="fields" style="margin-top:20px">
+<label class="wide">What happened<input id="rt" placeholder="He remembered my interview time without me reminding him"></label>
+<label>Flag<select id="rf"><option value="g">Green</option><option value="r">Red</option></select></label>
+<label>How do you know<select id="re"><option value="did">He did it</option><option value="said">He said it</option><option value="guess">It's my theory</option></select></label>
+<label>How big<select id="rs"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Big</option></select></label>
+<label>Is it a pattern<select id="rp"><option value="once">Happened</option><option value="keeps">Keeps happening</option><option value="better">Better since then</option></select></label>
+</div><div class="acts"><button class="go" id="radd">Add receipt</button></div>
+<h3 style="margin-top:28px">Or tap one that's happened to you</h3><div class="chips" id="chips"></div>
+<div class="cols"><div><h3>Green</h3><div id="lg"></div></div><div><h3>Red</h3><div id="lr"></div></div></div>
+<h3 style="margin-top:28px">Theories, not scored</h3><div id="lt"></div>
+</div></section>
+
+<section class="band" id="basics"><div class="in"><h2>Basics</h2><p style="margin:10px 0 20px">Leave anything you don't know blank. Blanks become questions instead of guesses.</p><div id="bf"></div></div></section>
+<section class="band alt" id="values"><div class="in"><h2>What you need</h2><p style="margin:10px 0 20px">Rate what he's shown you, not what you think he could be.</p><div id="vf"></div>
+<div class="acts"><button id="new">Add someone new</button><button id="ren">Rename</button><button id="exp">Save a backup</button><button id="imp">Open a backup</button><button id="del">Delete this person</button><input type="file" id="file" accept=".json" hidden></div>
+<p class="soft" style="margin-top:20px;font-size:15px">Everything stays in this browser. The scores are simple arithmetic on your own answers, not science. They can organize what you know, but they can't tell you what he feels.</p>
+</div></section>
+<div class="toast" id="toast" role="status"></div>
+<script src="private/preload.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+// ---------- questions ----------
+const NOW=[
+{k:'reason',l:'Why are you texting?',o:{reply:['He texted me and I owe a reply',35],plan:['To make an actual plan',22],funny:['Something made me think of him',20],flirt:['I miss him, or I want to flirt',15],talk:['To say something hard or set a boundary',10],support:["He's going through it and I'm checking in",5],spicy:['To send something spicy',0],anxious:["He's gone quiet and it's bugging me",-20],test:['To see if he still cares',-25],mad:["I'm mad",-25]}},
+{k:'un',l:'Your texts he hasn\'t answered',o:{0:['None',10],1:['One',-8],2:['Two',-25],3:['Three or more',-40]}},
+{k:'gap',l:'Since the last text',o:{h:['A few hours or less',-12],d:['Earlier today',-5],w:['A day or two',0],l:['Three days or more',5]}},
+{k:'state',l:'How are you right now?',o:{calm:['Calm',5],tired:['Tired, or it\'s past midnight',-10],upset:['Upset',-20],drunk:['Drinking',-28]}},
+{k:'none',l:"If he doesn't answer tonight",o:{fine:["I'm fine",10],annoyed:["I'm annoyed",-5],spiral:['I spiral',-22]}}];
+const WHY={reason:{reply:'He already opened the door',plan:'Gives him something specific to say yes to',funny:"Easy to answer, and it doesn't ask for much",flirt:'Honest and low pressure',talk:'Worth saying',support:"Kind, as long as it isn't your job",spicy:'Neutral. This is about your comfort',anxious:'A text can quiet the feeling, not fix it',test:"Tests don't get honest answers",mad:'The first draft is for you, not him'},
+un:{0:'Nothing left hanging',1:"He hasn't answered the last one",2:'Two are already waiting on him',3:'Three or more are waiting on him'},gap:{h:"It's only been a few hours",d:"It's still the same day",l:'Enough time has passed'},
+state:{calm:"You're calm",tired:'Tired you is not the editor',upset:"You're upset",drunk:"You're drinking"},none:{fine:"You're okay either way",annoyed:'Silence would sting',spiral:'Too much is riding on his reply'}};
+const START={reply:['okay wait, this made my day. tell me more'],plan:["what weekend are you thinking? i'll hold it once we pick one","can we put a real date on the calendar? i'd love something to look forward to"],funny:['this just made me think of you and now you have to see it'],flirt:["thinking about you. that's it, that's the text",'miss your face'],
+talk:["can we talk on the phone this week? there's something i'd rather say than type","i like where this is going, and there's something i need to be honest about"],support:["thinking of you today. no need to reply"],spicy:["you've been on my mind in a very specific way"],
+anxious:["hey, haven't heard from you in a bit. you good?"],test:["i'd like to know where your head is at with us. can we talk about it this week?"],mad:["i'm upset about something and want to talk once i've slept on it. are you free tomorrow?"]};
+const PAIR=[
+{k:'age',l:'Age',num:1,gap:'You may be in different life stages. Talk about what the next two years look like for each of you.',ask:'How old are you both, exactly?'},
+{k:'edu',l:'Education',o:['High school','Some college','Bachelor\'s, done or in progress','Graduate degree'],step:12,gap:'Different schooling only matters if one of you feels talked down to.',ask:'What is his educational background?'},
+{k:'social',l:'Social life',o:['Homebody','Mostly in','Half and half','Out most weekends','Always out'],step:20,gap:'Ask what a perfect Saturday with no plans looks like for him.',ask:'What does he do on a weekend with no plans?'},
+{k:'career',l:'Career drive',o:['Works to live','Steady','Growing','Ambitious','All in'],step:18,gap:'Talk about how much of life work should take up.',ask:'What is he working toward in his career?'},
+{k:'fam',l:'Closeness to family',o:['Not in touch','Distant','Somewhat close','Close','Talk every day'],step:18,gap:'Family habits show up at holidays first. Ask about his.',ask:'How close is he to his family?'},
+{k:'want',l:'What each of you wants',o:['Something casual','Seeing where it goes','A relationship','A life together'],step:35,gap:"You're aiming at different things. Say yours out loud and listen to his answer.",ask:'What does he actually want from this?'}];
+const ONE=[
+{k:'status',l:'His availability',w:4,o:[['Single',100],['Divorced and settled',90],['Divorce in progress',40],['Separated, nothing filed',25],['Still with someone',0]],gap:"His last relationship isn't finished. Ask where the paperwork stands and what he has room for right now.",ask:'Is he actually single?'},
+{k:'kids',l:'Kids',o:[['We want the same thing',100],["He has kids and I'm happy with that",90],["He has kids and I haven't decided how I feel",45],['We want different things',10]],gap:"His kids are a permanent part of his life. Decide how you feel about that before you're more attached.",ask:'How do you feel about dating a parent, or about having kids?'},
+{k:'dist',l:'Distance',o:[['Same city',100],['Under two hours',80],['Long distance with a plan to close it',60],['Long distance, no plan yet',35]],gap:'Visits can carry this for a while. Ask whether either of you would ever move.',ask:'How far apart are you?'},
+{k:'excl',l:'Exclusivity',o:[["We've agreed on it",100],["We haven't talked about it",45],['We want different things',10]],gap:"You haven't agreed on this, so don't assume it. That includes sexual health.",ask:'Are you exclusive?'},
+{k:'curious',l:'Interest in your career and goals',o:[['Asks and remembers',100],['Asks sometimes',65],['Rarely asks',20]],gap:'Tell him about something you want and see if he follows up on his own.',ask:'Does he ask about your goals and remember the answers?'}];
+const VAL=[['presence','Emotionally present with you','Notice how much of your time together goes to things outside the two of you.'],['recip','Effort goes both ways','Let him carry the next plan from start to finish.'],['intent','Intentional about where this goes','Ask what he pictures six months from now.'],['consid','Considers you','Watch what he does when your needs are inconvenient.'],['affection','Affection that means something','Tell him which gestures land.'],['seen','Likes you for you','Ask what he likes about you that has nothing to do with how you treat him.'],['care','Takes care of you too','Ask for something small and specific, and see what happens.'],['follow','Follows through','A date on the calendar counts. "Soon" doesn\'t.']];
+const VASK={presence:'Is he present when you\'re together?',recip:'Does he match your effort?',intent:'Is he being intentional?',consid:'What does he do when your needs are inconvenient for him?',affection:'Is he affectionate outside of sex?',seen:'Does he like you, or the contrast with someone else?',care:'Who takes care of you when you\'re the one having a hard week?',follow:'Does he follow through?'};
+const RATE=[['Rarely',15],['Sometimes',55],['Mostly',90]],IMP=[[1,'A little'],[2,'It matters'],[4,'Dealbreaker']];
+const PRE=[['Remembered a tiny detail from weeks ago','g','did',2],['Asked how the interview went without a reminder','g','did',2],['Cancelled, then picked the new date himself','g','did',2],['Introduced me to his friends by name','g','did',2],['Was kind to the server when the order was wrong','g','did',1],['Took "no" well the first time','g','did',3],
+['Watched my story in four minutes, still hasn\'t replied','r','did',1],['Says "we should" but never picks a date','r','said',2],['Only texts after 11pm','r','did',2],['Calls every ex crazy','r','said',2],['Flips his phone face down when it buzzes','r','did',1],['Forgot something I told him was important','r','did',2],
+['Keeps pushing after I say no','r','did',3,1],['Checks my phone or tracks where I am','r','did',3,1],["I'm scared of how he'll react",'r','did',3,1]];
+// ---------- state ----------
+const KEY='should-i-text-him';
+const blank=n=>({id:'p'+Date.now(),name:n,you:{},him:{},one:{},imp:{},val:{},receipts:[],qs:[],now:{reason:'funny',un:'0',gap:'d',state:'calm',none:'fine',draft:''}});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch{}
+db=db||{people:[],cur:null,seeded:[]};
+for(const p of window.PRELOAD||[])if(!db.seeded.includes(p.id)){db.people.push({...blank(p.name),...p});db.seeded.push(p.id);db.cur=p.id}
+if(!db.people.length)db.people.push(blank('Him'));
+let P;const pick=()=>{P=db.people.find(p=>p.id===db.cur)||db.people[0];db.cur=P.id};pick();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{toast("Couldn't save in this browser")}};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1800)};
+// ---------- scoring ----------
+const has=v=>v!==undefined&&v!==''&&v!==null;
+function fit(){
+ const out=[];
+ for(const q of PAIR){const a=P.you[q.k],b=P.him[q.k];let s=null;
+  if(has(a)&&has(b)){const d=Math.abs(a-b);s=q.num?clamp(100-Math.max(0,d-3)*7,20,100):clamp(100-d*q.step,5,100)}
+  out.push({k:q.k,l:q.l,s,w:+(P.imp[q.k]||2),gap:q.gap,ask:q.k==='age'?(has(a)?'How old is he?':has(b)?'Add your age to score the age gap.':q.ask):has(b)&&!has(a)?`Fill in your side of "${q.l}".`:q.ask})}
+ for(const q of ONE){const v=P.one[q.k];out.push({k:q.k,l:q.l,s:has(v)?q.o[v][1]:null,w:+(P.imp[q.k]||q.w||2),gap:q.gap,ask:q.ask})}
+ for(const [k,l,g] of VAL){const v=P.val[k];out.push({k,l,s:has(v)?RATE[v][1]:null,w:+(P.imp[k]||2),gap:g,ask:VASK[k]})}
+ const known=out.filter(x=>x.s!==null),W=known.reduce((t,x)=>t+x.w,0);
+ return{all:out,known,score:W?Math.round(known.reduce((t,x)=>t+x.s*x.w,0)/W):null}}
+const pts=r=>r.ev==='guess'?0:r.sev*(r.ev==='said'?.6:1)*({once:1,keeps:1.4,better:.5}[r.pat]||1);
+function flags(){const sum=t=>P.receipts.filter(r=>r.tone===t).reduce((a,r)=>a+pts(r),0),g=sum('g'),r=sum('r');
+ // the +2 on each side keeps one or two receipts from swinging the score to an extreme
+ return{g,r,n:P.receipts.filter(x=>pts(x)).length,share:Math.round(100*(g+2)/(g+r+4)),hard:P.receipts.some(x=>x.hard)}}
+function decide(F,T){const n=P.now,why=[];let s=45;
+ for(const q of NOW){if(q.k==='gap'&&n.un==='0')continue;const v=q.o[n[q.k]][1];s+=v;if(v||q.k==='reason')why.push([v,WHY[q.k][n[q.k]]])}
+ const add=(v,t)=>{s+=v;why.push([v,t])};
+ if(F.n>=3&&F.share<40)add(-12,'His receipts lean red');
+ const av=T.all.find(x=>x.k==='status');
+ if(n.reason==='support'&&av.s!==null&&av.s<50)add(-10,"His breakup isn't yours to carry");
+ const d=n.draft||'';
+ if(d.length>450)add(-10,'That draft is long enough to be a phone call');
+ if((d.match(/\?/g)||[]).length>2)add(-6,'Too many questions. Pick one');
+ if((d.match(/\bsorry\b/gi)||[]).length>1)add(-6,"You're over-apologizing");
+ if(/\b(never ?mind|it'?s fine|i'?m fine|whatever|forget it)\b/i.test(d))add(-8,'The draft says "fine" and may not mean it');
+ if(/\b(ex|ex-wife|ex-girlfriend|your wife)\b/i.test(d)&&n.reason!=='talk')add(-8,'The ex is in this draft');
+ return{s:clamp(s,0,100),why:why.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))}}
+// ---------- render ----------
+const opt=(o,v)=>o.map(([k,l])=>`<option value="${k}"${String(v??'')===String(k)?' selected':''}>${esc(l)}</option>`).join('');
+const idx=o=>[['','Not sure'],...o.map((x,i)=>[i,Array.isArray(x)?x[0]:x])];
+function forms(){
+ $('who').innerHTML=db.people.map(p=>`<option value="${esc(p.id)}"${p===P?' selected':''}>${esc(p.name)}</option>`).join('');
+ $('nowf').innerHTML=NOW.map(q=>`<label${q.k==='reason'?' class="wide"':''}>${esc(q.l)}<select id="n-${q.k}" data-s="now" data-k="${q.k}">${opt(Object.entries(q.o).map(([k,v])=>[k,v[0]]),P.now[q.k])}</select></label>`).join('')+`<label class="wide">Paste your draft, if you have one<textarea id="n-draft" data-s="now" data-k="draft">${esc(P.now.draft)}</textarea></label>`;
+ const im=(k,d)=>`<label>How much it matters<select id="i-${k}" data-s="imp" data-k="${k}">${opt(IMP,P.imp[k]||d||2)}</select></label>`;
+ const side=(q,s,l)=>`<label>${l}`+(q.num?`<input type="number" min="18" max="99" inputmode="numeric" id="${s}-${q.k}" data-s="${s}" data-k="${q.k}" value="${esc(P[s][q.k])}">`:`<select id="${s}-${q.k}" data-s="${s}" data-k="${q.k}">${opt(idx(q.o),P[s][q.k])}</select>`)+'</label>';
+ $('bf').innerHTML=PAIR.map(q=>`<div class="row"><strong>${esc(q.l)}</strong>${side(q,'you','You')}${side(q,'him','Him')}${im(q.k)}</div>`).join('')+ONE.map(q=>`<div class="row"><strong>${esc(q.l)}</strong><label class="span">Where it stands<select id="o-${q.k}" data-s="one" data-k="${q.k}">${opt(idx(q.o),P.one[q.k])}</select></label>${im(q.k,q.w)}</div>`).join('');
+ $('vf').innerHTML=VAL.map(([k,l])=>`<div class="row"><strong>${esc(l)}</strong><label class="span">What he's shown you<select id="v-${k}" data-s="val" data-k="${k}">${opt(idx(RATE),P.val[k])}</select></label>${im(k)}</div>`).join('');
+ $('chips').innerHTML=PRE.map((r,i)=>`<button data-pre="${i}">${esc(r[0])}</button>`).join('');
+}
+const bar=(x,t)=>`<div class="bar"><span>${esc(x.l)}</span><span>${x.s}</span><u><i style="width:${x.s}%"></i></u>${t?`<small>${esc(x.gap)}</small>`:''}</div>`;
+const none=t=>`<p class="soft">${t}</p>`;
+function draw(){
+ const F=flags(),T=fit(),D=decide(F,T),r=P.now.reason;
+ // tonight
+ let say,p;
+ if(F.hard){say='Pause.';p="One of your receipts is about safety or control. That matters more than any score here."}
+ else if(D.s>=70){say='Text him.';p='Say it once, say it plainly, then put your phone down.'}
+ else if(D.s>=50){say='Yes, but edit it.';p='The text is fine. Fix the biggest minus below first.'}
+ else if(D.s>=28){say='Sleep on it.';p='Write it in your notes app. If it still sounds like you tomorrow, send it.'}
+ else{say='Text your friends.';p="You need something right now that his reply can't give you."}
+ if(!F.hard&&r==='talk'&&D.s>=50)p='Use the text to set up a call. The hard part goes better out loud.';
+ if(!F.hard&&r==='spicy')p+=" Anything you send can be saved, even from someone you trust, and you don't owe anyone a photo.";
+ $('say').textContent=say;$('sayp').textContent=p;
+ $('why').innerHTML=F.hard?'':D.why.map(([v,t])=>`<li><b>${v>0?'+':v<0?'−':''}${Math.abs(v)}</b><span>${esc(t)}</span></li>`).join('');
+ $('starters').innerHTML=F.hard?'<p class="soft">Talk to someone you trust first.</p>':(P.starters?.[r]||START[r]).map(t=>`<button data-copy="${esc(t)}">${esc(t)}</button>`).join('')+'<p class="soft" style="margin-top:8px;font-size:14px">Tap to copy.</p>';
+ // the read
+ const gaps=T.known.filter(x=>x.s<70).sort((a,b)=>b.w*(100-b.s)-a.w*(100-a.s)),good=T.known.filter(x=>x.s>=80).sort((a,b)=>b.s*b.w-a.s*a.w);
+ const st=T.all.find(x=>x.k==='status'),thin=F.n<3||T.known.length<6;
+ let h,hp;const nm=esc(P.name)==='Him'?'him':P.name;
+ if(F.hard){h='This one is about safety.';hp='The scores below are not the point right now.'}
+ else if(thin){h='Not enough to go on yet.';hp='Add a few receipts and fill in the basics. Early scores swing a lot.'}
+ else if(F.share>=55&&st.s!==null&&st.s<50){h='More green than red. Timing is the hard part.';hp=`The evidence says ${nm} shows up for you. It doesn't say yet whether he's ready to build something. Those are two separate questions.`}
+ else if(F.share>=60&&T.score>=70){h='Good signs, and a good fit.';hp='Keep going, and keep noticing whether it stays this way.'}
+ else if(F.share>=60){h="Good person, uncertain fit.";hp='He treats you well. The gaps below are about your lives, not his character.'}
+ else if(F.share>=45){h='Mixed, honestly.';hp='The red and green nearly cancel out. Watch what he does next more than what he says.'}
+ else{h='The receipts lean red.';hp='What he has done so far weighs against him. What would have to change for you to feel good about this?'}
+ $('head').textContent=h;$('headp').textContent=hp;
+ $('stop').innerHTML=F.hard?'<div class="stop"><strong>Pressure, monitoring or fear of him doesn\'t get averaged out by good moments.</strong> In the US you can talk to someone any time at the National Domestic Violence Hotline, 1-800-799-7233 or <a href="https://www.thehotline.org">thehotline.org</a>. If you\'re in danger now, call 911.</div>':'';
+ $('flag').textContent=F.n?F.share+'% green':'No receipts';
+ $('split').innerHTML=F.n?`<i class="g" style="width:${F.share}%"></i><i class="r" style="flex:1"></i>`:'';
+ $('flagp').textContent=`${F.n} scored receipt${F.n===1?'':'s'}: ${F.g.toFixed(1)} green points, ${F.r.toFixed(1)} red.`;
+ $('fit').textContent=T.score===null?'No answers':T.score+'%';
+ $('fitbar').innerHTML=T.score===null?'':`<i style="width:${T.score}%;background:var(--pumpkin)"></i>`;
+ $('fitp').textContent=`Based on ${T.known.length} of ${T.all.length} answers. The blanks could move this either way.`;
+ $('gaps').innerHTML=gaps.slice(0,6).map(x=>bar(x,1)).join('')||none('No gaps in what you\'ve answered so far.');
+ $('good').innerHTML=good.slice(0,4).map(x=>bar(x)).join('')||none('Nothing scored high yet.');
+ $('qs').innerHTML=[...P.qs,...T.all.filter(x=>x.s===null).map(x=>x.ask)].slice(0,12).map(q=>`<li>${esc(q)}</li>`).join('')||'<li>You\'ve answered everything here.</li>';
+ // receipts
+ const L=(f,e)=>P.receipts.map((x,i)=>[x,i]).filter(([x])=>f(x)).sort((a,b)=>pts(b[0])-pts(a[0])).map(([x,i])=>`<div class="rec"><span>${esc(x.t)}</span><small>${x.ev==='guess'?'Your theory':(x.ev==='said'?'He said it':'He did it')+', '+pts(x).toFixed(1)+' points'+({keeps:', keeps happening',better:', better since'}[x.pat]||'')}</small><button data-rm="${i}" aria-label="Remove: ${esc(x.t)}">Remove</button></div>`).join('')||none(e);
+ $('lg').innerHTML=L(x=>x.tone==='g'&&x.ev!=='guess','None yet.');$('lr').innerHTML=L(x=>x.tone==='r'&&x.ev!=='guess','None yet.');$('lt').innerHTML=L(x=>x.ev==='guess','None yet.');
+ save();
+}
+const all=()=>{forms();draw()};
+// ---------- events ----------
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.s){P[d.s][d.k]=d.s==='now'?e.target.value:e.target.value===''?'':+e.target.value;draw()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.copy)(navigator.clipboard?.writeText(d.copy)||Promise.reject()).then(()=>toast('Copied'),()=>toast("Couldn't copy. Select it by hand"));
+ if(d.rm){P.receipts.splice(+d.rm,1);draw();toast('Removed')}
+ if(d.pre){const r=PRE[+d.pre];if(P.receipts.some(x=>x.t===r[0]))return toast('Already on the list');P.receipts.push({t:r[0],tone:r[1],ev:r[2],sev:r[3],pat:'once',hard:!!r[4]});draw();toast('Added')}});
+$('radd').onclick=()=>{const t=$('rt').value.trim();if(!t){$('rt').focus();return toast('Write what happened first')}
+ P.receipts.push({t,tone:$('rf').value,ev:$('re').value,sev:+$('rs').value,pat:$('rp').value});$('rt').value='';draw();toast('Added')};
+$('rt').onkeydown=e=>{if(e.key==='Enter')$('radd').click()};
+$('who').onchange=e=>{db.cur=e.target.value;pick();all()};
+$('new').onclick=()=>{const n=prompt("What's his name?");if(n?.trim()){const p=blank(n.trim());db.people.push(p);db.cur=p.id;pick();all();scrollTo(0,0)}};
+$('ren').onclick=()=>{const n=prompt('New name',P.name);if(n?.trim()){P.name=n.trim();all()}};
+$('del').onclick=()=>{if(confirm(`Delete everything about ${P.name}? This can't be undone.`)){db.people=db.people.filter(p=>p!==P);if(!db.people.length)db.people.push(blank('Him'));pick();all()}};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,1)],{type:'application/json'}));a.download='private-backup.json';a.click()};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{const p=JSON.parse(await e.target.files[0].text()),b=blank(String(p.name||'Him'));
+ for(const k of['you','him','one','imp','val','now'])if(p[k]&&typeof p[k]==='object')Object.assign(b[k],p[k]);
+ for(const q of NOW)if(!q.o[b.now[q.k]])b.now[q.k]=Object.keys(q.o)[0];
+ if(Array.isArray(p.receipts))b.receipts=p.receipts;if(Array.isArray(p.qs))b.qs=p.qs;db.people.push(b);db.cur=b.id;pick();all();toast('Opened')}catch{toast("That file isn't a backup from here")}e.target.value=''};
+all();
+}
+</script>
+</body>
+</html>
