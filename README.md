@@ -1,6 +1,6 @@
-# Should I Text Him?
+# Relationship Decision Support Tool
 
-A private, browser-based decision tool that turns messy relationship details into a structured, explainable read. It answers one small question (should I send this text right now?) and one bigger one (how well does this person fit my life and goals?).
+A private, browser-based tool that turns messy relationship details into a structured, explainable read. It answers one small question (should I send this text right now?) and one bigger one (how well does this person fit my life and goals?).
 
 ## What it does
 
