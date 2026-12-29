@@ -51,25 +51,30 @@ button.go{background:var(--pumpkin);color:var(--on);border-color:transparent}
 .rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px solid var(--line)}
 .rec small{font-size:14px;color:var(--soft)}.rec button{min-height:44px;padding:4px 12px;font-weight:400;grid-row:1/3;grid-column:2;align-self:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{font-weight:400;font-size:15px;text-align:left}
+.us{background:light-dark(#8f2238,#4a1420);color:#fff}.us .soft{color:#f6d5d3}.us .row,.us .rec{border-color:#ffffff40}.us .row label,.us .rec small{color:#f6d5d3}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 4px;padding:12px 0}.pair strong{grid-column:1/-1;text-align:center}
+.pair i{display:block;height:26px;background:var(--gold)}.pair div{background:#ffffff26;height:26px}.pair .a{border-radius:13px 0 0 13px;overflow:hidden}.pair .a i{margin-left:auto}.pair .b{border-radius:0 13px 13px 0;overflow:hidden}.pair .b i{background:#f7b7a8}
+.pair span{font-size:15px}.pair span:nth-of-type(1){text-align:right;padding-right:8px}.pair span:nth-of-type(2){padding-left:8px}
+.us .say{font-size:clamp(30px,4.4vw,52px)}.us .row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}.us ul.q li{padding:7px 0}
 .alt{background:light-dark(#f7e2c0,#241710)}
 .stop{background:var(--red);color:var(--on);padding:18px 22px;border-radius:14px;margin-top:20px}.stop a{color:inherit}
 ul.q{padding-left:20px;margin:0}ul.q li{padding:5px 0}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:22px;opacity:0;pointer-events:none}.toast.on{opacity:1}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.two>:last-child{order:-1}}
-@media(max-width:600px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row strong{grid-column:1/-1}.row label:last-child{grid-column:1/-1}}
+@media(max-width:600px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row strong{grid-column:1/-1}.row label:last-child{grid-column:1/-1}.us .row{grid-template-columns:repeat(2,minmax(0,1fr))}.us .row label:last-child:not(.span){grid-column:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="in"><a href="#now">Text him?</a><a href="#read">The read</a><a href="#receipts">Receipts</a><a href="#basics">Basics</a><a href="#values">What you need</a>
+<nav><div class="in"><a href="#now">Text him?</a><a href="#read">The read</a><a href="#us">Between us</a><a href="#receipts">Receipts</a><a href="#basics">Basics</a><a href="#values">What you need</a>
 <select id="who" aria-label="Who this is about"></select></div></nav>
 
 <section class="band hero" id="now"><div class="in">
 <h1>Should I text him?</h1>
 <p class="soft" style="margin-top:8px">Set these to how things are right now. The answer updates as you go.</p>
 <div class="two"><div><div class="fields" id="nowf"></div></div>
-<div><div class="bubble" aria-live="polite"><div class="say" id="say"></div><p id="sayp"></p><ul class="why" id="why"></ul></div>
+<div><div class="bubble" aria-live="polite"><div class="say" id="say"></div><p id="sayp"></p><p id="feelp"></p><ul class="why" id="why"></ul></div>
 <div class="start"><strong>If you do, start here</strong><div id="starters"></div></div></div></div>
 </div></section>
 
@@ -79,6 +84,17 @@ ul.q{padding-left:20px;margin:0}ul.q li{padding:5px 0}
 <div><h3>Match with your life and goals</h3><div class="big" id="fit"></div><div class="split" id="fitbar" style="background:var(--line)"></div><p class="soft" id="fitp"></p></div></div>
 <div class="cols"><div><h3>Where the gaps are</h3><div id="gaps"></div></div>
 <div><h3>What's working</h3><div id="good"></div><h3 style="margin-top:28px">What you don't know yet</h3><ul class="q" id="qs"></ul></div></div>
+</div></section>
+
+<section class="band us" id="us"><div class="in">
+<h2>Between us</h2><p class="soft" style="margin-top:10px">Feelings live here and never change the scores. You know yours. His side is only what he's told you or shown you.</p>
+<div class="cols"><div><div class="pair" style="padding-bottom:0"><span>You</span><span>Him</span></div><div id="pairs"></div></div>
+<div><div class="say" id="ush"></div><ul class="q" id="usq" style="margin-top:16px"></ul></div></div>
+<h3 style="margin-top:32px">How it feels</h3><div id="ff"></div>
+<label style="margin-top:20px">What I haven't told him yet<textarea id="n-unsaid" data-s="now" data-k="unsaid" placeholder="Just for you. It stays in this browser."></textarea></label>
+<h3 style="margin-top:32px">Moments I felt something</h3>
+<div class="fields"><label>The moment<input id="mt" placeholder="He held my hand the whole drive"></label><label>What I felt<input id="mf" placeholder="Safe, and a little scared of how safe"></label></div>
+<div class="acts"><button id="madd">Save the moment</button></div><div id="ml" style="margin-top:16px"></div>
 </div></section>
 
 <section class="band alt" id="receipts"><div class="in">
@@ -138,13 +154,20 @@ const RATE=[['Rarely',15],['Sometimes',55],['Mostly',90]],IMP=[[1,'A little'],[2
 const PRE=[['Remembered a tiny detail from weeks ago','g','did',2],['Asked how the interview went without a reminder','g','did',2],['Cancelled, then picked the new date himself','g','did',2],['Introduced me to his friends by name','g','did',2],['Was kind to the server when the order was wrong','g','did',1],['Took "no" well the first time','g','did',3],
 ['Watched my story in four minutes, still hasn\'t replied','r','did',1],['Says "we should" but never picks a date','r','said',2],['Only texts after 11pm','r','did',2],['Calls every ex crazy','r','said',2],['Flips his phone face down when it buzzes','r','did',1],['Forgot something I told him was important','r','did',2],
 ['Keeps pushing after I say no','r','did',3,1],['Checks my phone or tracks where I am','r','did',3,1],["I'm scared of how he'll react",'r','did',3,1]];
+const FEEL={'':['Not sure yet'],happy:['Happy','Good feelings are worth sharing. You don\'t need a reason.','i\'m in such a good mood and you\'re part of why'],tender:['Tender toward him','Tell him the soft thing. It doesn\'t have to lead anywhere.','i\'ve been thinking about how good it feels to be around you'],
+miss:['I miss him','Missing someone is allowed. You can say it without asking for anything back.','i miss you today'],lonely:['Lonely','Ask yourself whether you want him, or want someone. Both are okay, and they have different answers.','could use hearing your voice tonight. you free for a call?'],
+unsure:['Unsure where I stand','A text can open this up, but only a conversation can settle it.','i really like what we have, and i\'d love to talk about what it is'],heavy:['Weighed down','You may be carrying some of his feelings with your own. You\'re allowed to need something too.','i\'ve had a heavy day. could you be there for me a little tonight?'],
+hurt:['Hurt','The hurt is real, whatever the timing. Name what happened and how it landed.','something\'s been sitting with me and i\'d rather tell you than hold it in'],scared:['Scared of how much I feel','That usually means it matters. You don\'t have to act on it tonight.','i\'m a little nervous about how much i like you']};
+const BOTH=[['joy','Lights up around the other','I light up around him','He lights up around me'],['miss','Misses the other','I miss him','He misses me'],['ease','Feels at ease','I can be fully myself','He can be himself with me'],['open','Opens up','I tell him what I really feel','He tells me what he really feels'],['care','Feels taken care of','I feel taken care of by him','He feels taken care of by me']];
+const AMT=['Not really','A little','A lot','Completely'],PULL=['Who he is','How I feel when I\'m with him','What we could become','All of it'];
 // ---------- state ----------
 const KEY='should-i-text-him';
-const blank=n=>({id:'p'+Date.now(),name:n,you:{},him:{},one:{},imp:{},val:{},receipts:[],qs:[],now:{reason:'funny',un:'0',gap:'d',state:'calm',none:'fine',draft:''}});
+const blank=n=>({id:'p'+Date.now(),name:n,you:{},him:{},one:{},imp:{},val:{},receipts:[],feel:{},moments:[],qs:[],now:{reason:'funny',un:'0',gap:'d',state:'calm',none:'fine',draft:''}});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch{}
 db=db||{people:[],cur:null,seeded:[]};
 for(const p of window.PRELOAD||[])if(!db.seeded.includes(p.id)){db.people.push({...blank(p.name),...p});db.seeded.push(p.id);db.cur=p.id}
 if(!db.people.length)db.people.push(blank('Him'));
+for(const p of db.people){const s=(window.PRELOAD||[]).find(x=>x.id===p.id)||{};p.feel??=s.feel||{};p.moments??=s.moments||[];p.starters??=s.starters}
 let P;const pick=()=>{P=db.people.find(p=>p.id===db.cur)||db.people[0];db.cur=P.id};pick();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{toast("Couldn't save in this browser")}};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1800)};
@@ -181,10 +204,13 @@ const opt=(o,v)=>o.map(([k,l])=>`<option value="${k}"${String(v??'')===String(k)
 const idx=o=>[['','Not sure'],...o.map((x,i)=>[i,Array.isArray(x)?x[0]:x])];
 function forms(){
  $('who').innerHTML=db.people.map(p=>`<option value="${esc(p.id)}"${p===P?' selected':''}>${esc(p.name)}</option>`).join('');
- $('nowf').innerHTML=NOW.map(q=>`<label${q.k==='reason'?' class="wide"':''}>${esc(q.l)}<select id="n-${q.k}" data-s="now" data-k="${q.k}">${opt(Object.entries(q.o).map(([k,v])=>[k,v[0]]),P.now[q.k])}</select></label>`).join('')+`<label class="wide">Paste your draft, if you have one<textarea id="n-draft" data-s="now" data-k="draft">${esc(P.now.draft)}</textarea></label>`;
+ $('nowf').innerHTML=`<label class="wide">What are you feeling?<select id="n-f" data-s="now" data-k="f">${opt(Object.entries(FEEL).map(([k,v])=>[k,v[0]]),P.now.f)}</select></label>`+NOW.map(q=>`<label${q.k==='reason'?' class="wide"':''}>${esc(q.l)}<select id="n-${q.k}" data-s="now" data-k="${q.k}">${opt(Object.entries(q.o).map(([k,v])=>[k,v[0]]),P.now[q.k])}</select></label>`).join('')+`<label class="wide">Paste your draft, if you have one<textarea id="n-draft" data-s="now" data-k="draft">${esc(P.now.draft)}</textarea></label>`;
  const im=(k,d)=>`<label>How much it matters<select id="i-${k}" data-s="imp" data-k="${k}">${opt(IMP,P.imp[k]||d||2)}</select></label>`;
  const side=(q,s,l)=>`<label>${l}`+(q.num?`<input type="number" min="18" max="99" inputmode="numeric" id="${s}-${q.k}" data-s="${s}" data-k="${q.k}" value="${esc(P[s][q.k])}">`:`<select id="${s}-${q.k}" data-s="${s}" data-k="${q.k}">${opt(idx(q.o),P[s][q.k])}</select>`)+'</label>';
  $('bf').innerHTML=PAIR.map(q=>`<div class="row"><strong>${esc(q.l)}</strong>${side(q,'you','You')}${side(q,'him','Him')}${im(q.k)}</div>`).join('')+ONE.map(q=>`<div class="row"><strong>${esc(q.l)}</strong><label class="span">Where it stands<select id="o-${q.k}" data-s="one" data-k="${q.k}">${opt(idx(q.o),P.one[q.k])}</select></label>${im(q.k,q.w)}</div>`).join('');
+ const fs=(k,l,o,c='')=>`<label class="${c}">${l}<select id="f-${k}" data-s="feel" data-k="${k}">${opt(idx(o),P.feel[k])}</select></label>`;
+ $('ff').innerHTML=BOTH.map(([k,l,a,b])=>`<div class="row"><strong>${l}</strong>${fs('y_'+k,a,AMT)}${fs('h_'+k,b,AMT)}</div>`).join('')+`<div class="row"><strong>The harder feelings</strong>${fs('heavy','I carry his feelings for him',AMT)}${fs('worry','I worry about where I stand',AMT)}</div><div class="row"><strong>The pull</strong>${fs('pull','What draws me in most',PULL,'span')}</div>`;
+ $('n-unsaid').value=P.now.unsaid||'';
  $('vf').innerHTML=VAL.map(([k,l])=>`<div class="row"><strong>${esc(l)}</strong><label class="span">What he's shown you<select id="v-${k}" data-s="val" data-k="${k}">${opt(idx(RATE),P.val[k])}</select></label>${im(k)}</div>`).join('');
  $('chips').innerHTML=PRE.map((r,i)=>`<button data-pre="${i}">${esc(r[0])}</button>`).join('');
 }
@@ -203,7 +229,8 @@ function draw(){
  if(!F.hard&&r==='spicy')p+=" Anything you send can be saved, even from someone you trust, and you don't owe anyone a photo.";
  $('say').textContent=say;$('sayp').textContent=p;
  $('why').innerHTML=F.hard?'':D.why.map(([v,t])=>`<li><b>${v>0?'+':v<0?'−':''}${Math.abs(v)}</b><span>${esc(t)}</span></li>`).join('');
- $('starters').innerHTML=F.hard?'<p class="soft">Talk to someone you trust first.</p>':(P.starters?.[r]||START[r]).map(t=>`<button data-copy="${esc(t)}">${esc(t)}</button>`).join('')+'<p class="soft" style="margin-top:8px;font-size:14px">Tap to copy.</p>';
+ const fe=FEEL[P.now.f||'']||FEEL[''];$('feelp').textContent=F.hard?'':fe[1]||'';
+ $('starters').innerHTML=F.hard?'<p class="soft">Talk to someone you trust first.</p>':[...(fe[2]?[fe[2]]:[]),...(P.starters?.[r]||START[r])].map(t=>`<button data-copy="${esc(t)}">${esc(t)}</button>`).join('')+'<p class="soft" style="margin-top:8px;font-size:14px">Tap to copy.</p>';
  // the read
  const gaps=T.known.filter(x=>x.s<70).sort((a,b)=>b.w*(100-b.s)-a.w*(100-a.s)),good=T.known.filter(x=>x.s>=80).sort((a,b)=>b.s*b.w-a.s*a.w);
  const st=T.all.find(x=>x.k==='status'),thin=F.n<3||T.known.length<6;
@@ -226,6 +253,23 @@ function draw(){
  $('gaps').innerHTML=gaps.slice(0,6).map(x=>bar(x,1)).join('')||none('No gaps in what you\'ve answered so far.');
  $('good').innerHTML=good.slice(0,4).map(x=>bar(x)).join('')||none('Nothing scored high yet.');
  $('qs').innerHTML=[...P.qs,...T.all.filter(x=>x.s===null).map(x=>x.ask)].slice(0,12).map(q=>`<li>${esc(q)}</li>`).join('')||'<li>You\'ve answered everything here.</li>';
+ // between us
+ const E=P.feel,f=k=>has(E[k])?+E[k]:null,pc=v=>v===null?0:Math.round((v+1)*25),ins=[];
+ $('pairs').innerHTML=BOTH.map(([k,l])=>{const a=f('y_'+k),b=f('h_'+k);return`<div class="pair"><strong>${l}</strong><div class="a"><i style="width:${pc(a)}%"></i></div><div class="b"><i style="width:${pc(b)}%"></i></div><span>${a===null?'Not sure':AMT[a]}</span><span>${b===null?'Not sure':AMT[b]}</span></div>`}).join('');
+ const av=s=>{const v=['joy','miss','ease'].map(k=>f(s+k)).filter(x=>x!==null);return v.length<2?null:v.reduce((a,b)=>a+b)/v.length},ya=av('y_'),ha=av('h_');
+ $('ush').textContent=F.hard?'How safe you feel comes first.':ya===null||ha===null?'Start with how it feels.':ya>=1.6&&ha>=1.6?'The feeling goes both ways.':ya-ha>=.8?'You may be feeling more than he shows.':ha-ya>=.8?'He may be feeling more than you are.':ya<1&&ha<1?'It\'s quiet on both sides.':'There\'s something here, and it\'s still forming.';
+ if(!F.hard){
+ if(f('h_open')!==null&&f('y_open')!==null&&f('h_open')>f('y_open'))ins.push('He opens up to you more than you open up to him. He may not know what this has been like for you.');
+ if(f('y_open')!==null&&f('h_open')!==null&&f('y_open')>f('h_open'))ins.push('You open up more than he does. Ask him how he feels, then leave room for him to answer.');
+ if(f('h_care')>=2&&f('y_care')===null)ins.push('He feels taken care of by you. Do you feel taken care of by him?');
+ if(f('y_care')!==null&&f('h_care')!==null&&f('h_care')>f('y_care'))ins.push('You give more care than you feel coming back. Wanting some for yourself isn\'t asking too much.');
+ if(f('heavy')>=2)ins.push('You\'ve been carrying some of what he feels. You can care about his pain without it becoming yours.');
+ if(f('worry')>=2)ins.push('Not knowing where you stand is weighing on you. That is reason enough to ask.');
+ if(f('pull')===1&&has(E.pull))ins.push('What draws you in most is how you feel with him. That feeling is real. Getting to know him on an ordinary day will show you what it rests on.');
+ if(f('pull')===2)ins.push('What draws you in most is what this could become. Notice how you feel about what it is today.');
+ if(ya>=1.6&&ha>=1.6&&st.s!==null&&st.s<50)ins.push('He can feel this deeply and still not be ready. One doesn\'t cancel out the other, and that may be why it\'s so hard.')}
+ $('usq').innerHTML=ins.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('ml').innerHTML=P.moments.map((m,i)=>`<div class="rec"><span>${esc(m.t)}</span><small>I felt: ${esc(m.f)}${m.d?' · '+esc(m.d):''}</small><button data-mm="${i}" aria-label="Remove: ${esc(m.t)}">Remove</button></div>`).join('')||none('Nothing saved yet.');
  // receipts
  const L=(f,e)=>P.receipts.map((x,i)=>[x,i]).filter(([x])=>f(x)).sort((a,b)=>pts(b[0])-pts(a[0])).map(([x,i])=>`<div class="rec"><span>${esc(x.t)}</span><small>${x.ev==='guess'?'Your theory':(x.ev==='said'?'He said it':'He did it')+', '+pts(x).toFixed(1)+' points'+({keeps:', keeps happening',better:', better since'}[x.pat]||'')}</small><button data-rm="${i}" aria-label="Remove: ${esc(x.t)}">Remove</button></div>`).join('')||none(e);
  $('lg').innerHTML=L(x=>x.tone==='g'&&x.ev!=='guess','None yet.');$('lr').innerHTML=L(x=>x.tone==='r'&&x.ev!=='guess','None yet.');$('lt').innerHTML=L(x=>x.ev==='guess','None yet.');
@@ -237,10 +281,13 @@ document.addEventListener('input',e=>{const d=e.target.dataset;if(d.s){P[d.s][d.
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.copy)(navigator.clipboard?.writeText(d.copy)||Promise.reject()).then(()=>toast('Copied'),()=>toast("Couldn't copy. Select it by hand"));
  if(d.rm){P.receipts.splice(+d.rm,1);draw();toast('Removed')}
+ if(d.mm){P.moments.splice(+d.mm,1);draw();toast('Removed')}
  if(d.pre){const r=PRE[+d.pre];if(P.receipts.some(x=>x.t===r[0]))return toast('Already on the list');P.receipts.push({t:r[0],tone:r[1],ev:r[2],sev:r[3],pat:'once',hard:!!r[4]});draw();toast('Added')}});
 $('radd').onclick=()=>{const t=$('rt').value.trim();if(!t){$('rt').focus();return toast('Write what happened first')}
  P.receipts.push({t,tone:$('rf').value,ev:$('re').value,sev:+$('rs').value,pat:$('rp').value});$('rt').value='';draw();toast('Added')};
 $('rt').onkeydown=e=>{if(e.key==='Enter')$('radd').click()};
+$('madd').onclick=()=>{const t=$('mt').value.trim(),f=$('mf').value.trim();if(!t||!f){$(t?'mf':'mt').focus();return toast('Add the moment and the feeling')}
+ P.moments.unshift({t,f,d:new Date().toLocaleDateString()});$('mt').value=$('mf').value='';draw();toast('Saved')};
 $('who').onchange=e=>{db.cur=e.target.value;pick();all()};
 $('new').onclick=()=>{const n=prompt("What's his name?");if(n?.trim()){const p=blank(n.trim());db.people.push(p);db.cur=p.id;pick();all();scrollTo(0,0)}};
 $('ren').onclick=()=>{const n=prompt('New name',P.name);if(n?.trim()){P.name=n.trim();all()}};
@@ -248,9 +295,9 @@ $('del').onclick=()=>{if(confirm(`Delete everything about ${P.name}? This can't 
 $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,1)],{type:'application/json'}));a.download='private-backup.json';a.click()};
 $('imp').onclick=()=>$('file').click();
 $('file').onchange=async e=>{try{const p=JSON.parse(await e.target.files[0].text()),b=blank(String(p.name||'Him'));
- for(const k of['you','him','one','imp','val','now'])if(p[k]&&typeof p[k]==='object')Object.assign(b[k],p[k]);
+ for(const k of['you','him','one','imp','val','feel','now'])if(p[k]&&typeof p[k]==='object')Object.assign(b[k],p[k]);
  for(const q of NOW)if(!q.o[b.now[q.k]])b.now[q.k]=Object.keys(q.o)[0];
- if(Array.isArray(p.receipts))b.receipts=p.receipts;if(Array.isArray(p.qs))b.qs=p.qs;db.people.push(b);db.cur=b.id;pick();all();toast('Opened')}catch{toast("That file isn't a backup from here")}e.target.value=''};
+ if(Array.isArray(p.receipts))b.receipts=p.receipts;if(Array.isArray(p.moments))b.moments=p.moments;if(Array.isArray(p.qs))b.qs=p.qs;db.people.push(b);db.cur=b.id;pick();all();toast('Opened')}catch{toast("That file isn't a backup from here")}e.target.value=''};
 all();
 }
 </script>

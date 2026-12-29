@@ -7,6 +7,7 @@ A private, browser-based tool that turns messy relationship details into a struc
 - **Text check:** weighs your reason for texting, unanswered messages, mood and draft, then shows the points behind the answer.
 - **Receipts:** log specific moments as green or red flags. Things someone did count more than things they said, and personal theories are saved but never scored.
 - **Fit score:** compares age, education, social life, career, family, distance and values, weighted by how much each one matters to you.
+- **Between us:** sets your feelings beside what the other person has shown, with space for moments and unsaid thoughts. Feelings are kept separate from the scores.
 - **Gaps and unknowns:** ranks the biggest mismatches and turns blank answers into questions to ask.
 
 ## Design choices
